@@ -1,17 +1,17 @@
 ---
 import { getImage } from "astro:assets";
 import { founder, site } from "../data/site";
-import casa from "../assets/temp/hero-casa.avif";
-import obra from "../assets/temp/obra-estructura.avif";
-import oficinas from "../assets/temp/oficinas-cover.avif";
-import hotel from "../assets/temp/hotel-cover.avif";
+import pabel from "../assets/obras/pabel.webp";
+import llontop from "../assets/obras/llontop.webp";
+import bolognesi from "../assets/obras/polideportivo-bolognesi.webp";
+import sosa from "../assets/obras/sosa.webp";
 
-// ⚠ Imágenes generadas con IA, temporales: reemplazar por obras propias con cielo/espacio en la mitad superior.
+// Obras propias con cielo o espacio libre en la mitad superior, para que el texto se lea.
 const sources = [
-  { src: casa, alt: "Casa de concreto caravista y celosías de madera frente al mar" },
-  { src: obra, alt: "Estructura de concreto de una casa en obra" },
-  { src: oficinas, alt: "Edificio de oficinas con parasoles verticales de concreto" },
-  { src: hotel, alt: "Pabellón de hotel reflejado en una piscina" },
+  { src: pabel, alt: "Casa y bungalows Pabel, Puerto Eten" },
+  { src: llontop, alt: "Casa de campo Llontop, Piura" },
+  { src: bolognesi, alt: "Polideportivo Bolognesi, Chiclayo" },
+  { src: sosa, alt: "Casa de campo Sosa, Pimentel" },
 ];
 const slides = await Promise.all(
   sources.map(async (s) => ({

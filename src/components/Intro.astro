@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import detail from '../assets/temp/intro-detalle.avif';
+import detail from '../assets/obras/don-oscar.webp';
 ---
 
 <!-- La foto comparte borde superior con la frase y borde inferior con la nota que cierra la columna de texto. -->
 <section id="contenido" class="wrap grid-12 gap-y-10 py-28 md:py-40">
   <figure class="col-span-12 m-0 md:col-span-5" data-reveal>
     <div class="media aspect-[4/3] md:aspect-[4/5]" data-unveil>
-      <Image format="avif" src={detail} alt="Esquina de concreto caravista con sombras de una celosía de madera" widths={[640, 960, 1280]} sizes="(min-width: 768px) 40vw, 90vw" class="h-full w-full object-cover" />
+      <Image format="avif" src={detail} alt="Residencial Don Óscar, Chiclayo" widths={[640, 960, 1280]} sizes="(min-width: 768px) 40vw, 90vw" class="h-full w-full object-cover" />
     </div>
   </figure>
 

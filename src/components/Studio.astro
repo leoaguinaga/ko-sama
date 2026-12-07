@@ -1,7 +1,5 @@
 ---
-import { Image } from "astro:assets";
 import { stats, site, founder, places } from "../data/site";
-import team from "../assets/temp/estudio-equipo.avif";
 ---
 
 <!-- Foto a lo ancho como plano general; debajo, la ficha del estudio en dos columnas que terminan juntas. -->
@@ -22,18 +20,7 @@ import team from "../assets/temp/estudio-equipo.avif";
     </p>
   </div>
 
-  <div class="mt-10 md:mt-[clamp(40px,5vw,72px)]" data-reveal>
-    <div class="media aspect-[4/3] sm:aspect-[21/9]" data-unveil>
-      <Image
-        format="avif"
-        src={team}
-        alt="Arquitecto y maestro de obra revisando un plano en obra"
-        widths={[800, 1280, 1800]}
-        sizes="90vw"
-        class="h-full w-full object-cover object-[50%_42%]"
-      />
-    </div>
-  </div>
+  <!-- Foto del equipo: agregar cuando haya una real (no usar renders ni fotos de IA). -->
 
   <div class="mt-10 grid-12 gap-y-14 md:mt-[clamp(40px,5vw,72px)]">
     <div class="col-span-12 flex flex-col gap-5 lg:col-span-5" data-reveal>
