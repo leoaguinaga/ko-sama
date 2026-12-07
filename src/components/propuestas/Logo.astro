@@ -1,0 +1,24 @@
+---
+// ⚠ Temporal: el archivo del logo aún dice «Arquitectos del paisaje». Hasta que el cliente
+// mande la versión corregida, se recorta esa línea y queda solo la marca Ko-Sama.
+interface Props {
+  tone?: 'negro' | 'blanco';
+  class?: string;
+}
+const { tone = 'negro', class: className } = Astro.props;
+---
+
+<img
+  src={`/brand/logo-${tone}.avif`}
+  alt="Ko-Sama"
+  width="2000"
+  height="667"
+  class:list={['ks-logo', className]}
+/>
+
+<style>
+  .ks-logo {
+    width: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 64%, 44% 64%, 44% 100%, 0 100%);
+  }
+</style>

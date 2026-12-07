@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { MediaSrc } from '../lib/projects';
+
+interface Props {
+  src: MediaSrc;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  transitionName?: string;
+}
+
+const {
+  src,
+  alt,
+  widths = [640, 1024, 1600],
+  sizes,
+  class: className,
+  loading,
+  fetchpriority,
+  transitionName,
+} = Astro.props;
+---
+
+{
+  typeof src === 'string' ? (
+    <img
+      src={src}
+      alt={alt}
+      class={className}
+      loading={loading ?? 'lazy'}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      transition:name={transitionName}
+    />
+  ) : (
+    <Image
+      format="avif"
+      src={src}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      class={className}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      transition:name={transitionName}
+    />
+  )
+}

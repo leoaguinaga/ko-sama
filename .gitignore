@@ -26,6 +26,5 @@ pnpm-debug.log*
 # vercel build output (generated on deploy)
 .vercel/
 
-# astro cache: only the optimized images are versioned (see cacheDir)
-.astro-cache/*
-!.astro-cache/assets/
+# astro cache (cacheDir): no se versiona; las fotos de proyectos se sirven desde R2
+.astro-cache/

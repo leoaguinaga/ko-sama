@@ -1,0 +1,1041 @@
+---
+// Propuesta B · Cartel de obra. Proyectista y constructor llevan el mismo nombre.
+// ⚠ Fotos generadas con IA y obras de muestra (src/content/projects): reemplazar por material real.
+import '@fontsource-variable/overpass/wght.css';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Propuesta from '../layouts/Propuesta.astro';
+import Logo from '../components/propuestas/Logo.astro';
+import { founder, process, site, whatsappLink } from '../data/site';
+import obraFoto from '../assets/temp/obra-estructura.avif';
+import detalle from '../assets/temp/casa-patio.avif';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Mismas etiquetas que el formulario de contacto (src/data/lead-questions.ts).
+const services = [
+  { id: 'Construir desde cero', short: 'Desde cero' },
+  { id: 'Construir con planos que ya tengo', short: 'Con mis planos' },
+  { id: 'Ampliar o remodelar', short: 'Ampliar' },
+  { id: 'Supervisión de obra', short: 'Supervisión' },
+  { id: 'Solo el proyecto', short: 'Solo proyecto' },
+];
+const places = [
+  { id: 'Vivienda', short: 'Casa' },
+  { id: 'Condominio o edificio', short: 'Edificio' },
+  { id: 'Empresa', short: 'Empresa' },
+  { id: 'Hospedaje o restaurante', short: 'Hospedaje' },
+  { id: 'Espacio público', short: 'Espacio público' },
+];
+const firm = `${site.name} – Arq. ${founder.name}`;
+
+const phases = [
+  { name: 'Visita al terreno', start: 0, len: 1 },
+  { name: 'Anteproyecto y presupuesto', start: 1, len: 3 },
+  { name: 'Licencia', start: 3, len: 3 },
+  { name: 'Obra', start: 5, len: 9 },
+  { name: 'Entrega y planos finales', start: 14, len: 1 },
+];
+const span = 15;
+
+const audiences = [
+  {
+    title: 'Familias',
+    rows: [
+      ['Obra', 'Casa, casa de playa o de campo'],
+      ['Desde cero', 'Proyecto, licencia y obra hasta la entrega de llaves'],
+      ['Con tus planos', 'Los ejecutamos con presupuesto por partidas'],
+      ['Ampliación', 'Segundo piso, nueva distribución o renovación'],
+    ],
+  },
+  {
+    title: 'Empresas e instituciones',
+    rows: [
+      ['Obra', 'Oficinas, plantas, clínicas, colegios, hospedajes y espacios públicos'],
+      ['Supervisión', 'Calidad, plazos y avance de una obra en curso'],
+      ['Solo proyecto', 'Arquitectura, especialidades y expediente para licencia'],
+      ['Condominios', 'Viviendas, áreas comunes y azoteas'],
+    ],
+  },
+];
+---
+
+<Propuesta title="Ko-Sama · Propuesta B · Cartel de obra" current="b" themeColor="#1536a3">
+  <div class="b">
+    <header class="top">
+      <div class="wrap top-in">
+        <a href="/propuesta-b" class="brand"><Logo tone="blanco" class="brand-logo" /></a>
+        <nav class="nav" aria-label="Principal">
+          <a href="#obras">Obras</a>
+          <a href="#cronograma">Cómo trabajamos</a>
+          <a href="#responsable">Estudio</a>
+          <a href="/contacto">Contacto</a>
+        </nav>
+        <a href="/contacto" class="btn btn-sm">Agenda una visita</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="site" aria-labelledby="h-hero">
+        <Image src={obraFoto} alt="" widths={[800, 1280, 1920]} sizes="100vw" format="avif" quality={70} loading="eager" class="site-bg" />
+        <div class="wrap site-in">
+          <div class="sign" data-sign>
+            <div class="sign-band">
+              <Logo tone="blanco" class="sign-logo" />
+              <span>{site.city} · desde {site.founded}</span>
+            </div>
+            <div class="sign-body">
+              <h1 id="h-hero">Diseñamos y construimos tu obra.</h1>
+
+              <fieldset class="pick">
+                <legend>Arma el cartel de tu obra</legend>
+                <div class="chips" role="radiogroup" aria-label="Qué necesitas">
+                  {
+                    services.map((s, i) => (
+                      <label class="chip">
+                        <input type="radio" name="servicio" value={s.id} checked={i === 0} />
+                        <span>{s.short}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+                <div class="chips" role="radiogroup" aria-label="Tipo de lugar">
+                  {
+                    places.map((p, i) => (
+                      <label class="chip chip-alt">
+                        <input type="radio" name="lugar" value={p.id} checked={i === 0} />
+                        <span>{p.short}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <dl class="fields" aria-live="polite">
+                <div><dt>Obra</dt><dd data-f="obra">Vivienda – construcción desde cero</dd></div>
+                <div><dt>Proyectista</dt><dd data-f="proyectista">{firm}</dd></div>
+                <div><dt>Licencia</dt><dd data-f="licencia">Expediente y trámite: {site.name}</dd></div>
+                <div><dt>Constructor</dt><dd data-f="constructor">{firm}</dd></div>
+                <div><dt>Supervisión</dt><dd data-f="supervision">{site.name}</dd></div>
+                <div><dt>Presupuesto</dt><dd data-f="presupuesto">Por partidas, por escrito, antes de empezar</dd></div>
+              </dl>
+            </div>
+            <div class="sign-base">
+              <p class="tally"><b data-tally>4 de 4</b> roles con el mismo nombre</p>
+              <div class="actions">
+                <a href="/contacto" class="btn" data-cta>Agenda una visita al terreno</a>
+                <a href={whatsappLink()} class="link">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+          <span class="post post-l" aria-hidden="true"></span>
+          <span class="post post-r" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section id="obras" class="works" aria-labelledby="h-works">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="h-works">Obras con nuestro nombre en el cartel</h2>
+            <p>Casas, sedes y espacios públicos en el norte del Perú. <em>Obras y fotos de muestra.</em></p>
+          </div>
+          <ul class="work-list">
+            {
+              projects.map((p, i) => (
+                <li class={`work ${i % 3 === 0 ? 'work-wide' : ''}`}>
+                  <a href={`/proyectos/${p.id}`}>
+                    <Image src={p.data.cover} alt={p.data.coverAlt} widths={[480, 800, 1280]} sizes={i % 3 === 0 ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} format="avif" quality={72} />
+                    <span class="plate">
+                      <span class="plate-band">{p.data.name}</span>
+                      <span class="plate-rows">
+                        <span><i>Ubicación</i>{p.data.location}</span>
+                        <span><i>Área</i>{p.data.areaM2.toLocaleString('es-PE')} m²</span>
+                        <span><i>Entrega</i>{p.data.year}</span>
+                        <span><i>Alcance</i>{p.data.scope}</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="cronograma" class="plan" aria-labelledby="h-plan">
+        <div class="wrap">
+          <div class="head head-light">
+            <h2 id="h-plan">Del terreno a la entrega, en un solo cronograma</h2>
+            <p>Plazos referenciales: cada obra tiene el suyo, por escrito, antes de empezar.</p>
+          </div>
+          <ol class="gantt" style={`--span:${span}`}>
+            {
+              phases.map((ph) => (
+                <li>
+                  <span class="g-name">{ph.name}</span>
+                  <span class="g-track">
+                    <span class="g-bar" style={`--s:${ph.start};--l:${ph.len}`} />
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="plan-notes">
+            {
+              process.map((p) => (
+                <div>
+                  <h3>{p.lead}</h3>
+                  <p>{p.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="who" aria-labelledby="h-who">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="h-who">Un cartel para cada obra</h2>
+          </div>
+          <div class="who-signs">
+            {
+              audiences.map((a) => (
+                <div class="mini-sign">
+                  <h3 class="mini-band">{a.title}</h3>
+                  <dl>
+                    {a.rows.map(([t, d]) => (
+                      <div>
+                        <dt>{t}</dt>
+                        <dd>{d}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="responsable" class="lead-arch" aria-labelledby="h-arch">
+        <div class="wrap arch-in">
+          <div class="arch-row">
+            <p class="arch-label">Responsable de obra</p>
+            <h2 id="h-arch">Arq. {founder.name}</h2>
+          </div>
+          <div class="arch-body">
+            <figure>
+              <Image src={detalle} alt="Patio con escalera de concreto en una obra del estudio" widths={[480, 800]} sizes="(min-width: 900px) 34vw, 100vw" format="avif" quality={72} />
+              <figcaption>Retrato del arquitecto pendiente</figcaption>
+            </figure>
+            <div class="arch-text">
+              {founder.bio.map((b) => <p>{b}</p>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="h-close">
+        <div class="wrap close-in">
+          <h2 id="h-close">¿Ya tienes terreno? Empecemos por ahí.</h2>
+          <p>Visitamos el lugar, medimos y te contamos qué se puede construir. Después, proyecto y presupuesto por partidas.</p>
+          <div class="actions">
+            <a href="/contacto" class="btn btn-dark">Agenda una visita</a>
+            <a href={whatsappLink()} class="link link-dark">Escríbenos por WhatsApp</a>
+          </div>
+          <dl class="close-data">
+            <div><dt>Teléfono</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
+            <div><dt>Correo</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt>Horario</dt><dd>{site.hours}</dd></div>
+            <div><dt>Estudio</dt><dd>{site.address}</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <Logo tone="blanco" class="foot-logo" />
+        <p>© {new Date().getFullYear()} Ko-Sama · <a href="/politica-de-privacidad">Política de privacidad</a></p>
+        <p>Fotos generadas como muestra.</p>
+      </div>
+    </footer>
+  </div>
+</Propuesta>
+
+<style>
+  .b {
+    --azul: #1536a3;
+    --azul-hi: #2449c4;
+    --azul-lo: #0e2675;
+    --amarillo: #ffcc00;
+    --amarillo-hi: #ffd83d;
+    --blanco: #fbfbf7;
+    --suelo: #e7e6e0;
+    --galva: #b3b8bc;
+    --negro: #121212;
+    --gris: #45474b;
+    --sans: 'Overpass Variable', 'Overpass', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    min-height: 100vh;
+    background: var(--suelo);
+    color: var(--negro);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .b ::selection {
+    background: var(--amarillo);
+    color: var(--negro);
+  }
+  .b :focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
+  }
+  .wrap {
+    --g: clamp(16px, 4vw, 56px);
+    width: min(100% - 2 * var(--g), 1320px);
+    margin-inline: auto;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .top {
+    position: relative;
+    z-index: 10;
+    background: var(--azul);
+    color: #fff;
+  }
+  .top-in {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 68px;
+  }
+  :global(.brand-logo) {
+    height: 30px;
+  }
+  .nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .nav a,
+  .link {
+    color: inherit;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 200ms;
+  }
+  .nav a:hover,
+  .link:hover {
+    text-decoration-color: var(--amarillo);
+  }
+  .link {
+    font-weight: 800;
+    text-decoration-color: rgba(18, 18, 18, 0.3);
+  }
+  .link-dark {
+    text-decoration-color: rgba(18, 18, 18, 0.35);
+  }
+  .link-dark:hover {
+    text-decoration-color: var(--negro);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 24px;
+    background: var(--amarillo);
+    color: var(--negro);
+    font-weight: 850;
+    font-size: 17px;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 10px 20px -12px rgba(0, 0, 0, 0.5);
+    transition: background 160ms, transform 160ms var(--ease);
+  }
+  .btn:hover {
+    background: var(--amarillo-hi);
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .btn-dark {
+    background: var(--azul);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--azul-hi);
+  }
+
+  /* Hero: el cartel parado sobre dos postes, frente a la obra. */
+  .site {
+    position: relative;
+    min-height: calc(100svh - 68px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(28px, 5vh, 56px) 0;
+    background: #2a2f3a;
+    overflow: hidden;
+  }
+  .site-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+  .site-in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    padding-bottom: 120px;
+  }
+  .sign {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 1080px);
+    background: var(--blanco);
+    /* Marco galvanizado: un canto claro y uno oscuro, como el perfil de acero. */
+    border: 9px solid var(--galva);
+    border-top-color: #cdd1d4;
+    border-bottom-color: #8e9499;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  }
+  .post {
+    position: absolute;
+    bottom: 0;
+    z-index: 1;
+    width: 22px;
+    height: 70%;
+    background: #8e9499;
+    box-shadow: inset 6px 0 0 #b9bec2, inset -5px 0 0 #6f757a;
+  }
+  .post-l {
+    left: 18%;
+  }
+  .post-r {
+    left: min(calc(1080px * 0.78), 74%);
+  }
+  .sign-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px clamp(18px, 3vw, 36px);
+    background: var(--azul);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  :global(.sign-logo) {
+    height: 34px;
+  }
+  .sign-body {
+    padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 36px) 8px;
+  }
+  .sign h1 {
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    max-width: 18ch;
+  }
+
+  .pick {
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .pick legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--azul);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 2px solid var(--negro);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 140ms, color 140ms;
+  }
+  .chip span:hover {
+    background: #ecebe4;
+  }
+  .chip input:checked + span {
+    background: var(--negro);
+    color: #fff;
+  }
+  .chip-alt span {
+    border-color: var(--azul);
+    color: var(--azul);
+  }
+  .chip-alt input:checked + span {
+    background: var(--azul);
+    color: #fff;
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
+  }
+
+  .fields {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .fields > div {
+    display: grid;
+    grid-template-columns: 9.5em 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-top: 2px solid var(--negro);
+  }
+  .fields dt {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .fields dd {
+    font-weight: 650;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .fields .is-ours dd {
+    background: linear-gradient(var(--amarillo), var(--amarillo)) 0 88% / 100% 0.45em no-repeat;
+  }
+  .fields dd.flash {
+    animation: repaint 520ms var(--ease);
+  }
+  @keyframes repaint {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .sign-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 16px clamp(18px, 3vw, 36px) clamp(18px, 2.4vw, 28px);
+  }
+  .tally {
+    font-weight: 600;
+    color: var(--gris);
+  }
+  .tally b {
+    color: var(--negro);
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 26px;
+  }
+
+  /* Secciones */
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 24px 64px;
+    align-items: end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .head h2 {
+    font-size: clamp(2.25rem, 4.4vw, 4rem);
+  }
+  .head p {
+    color: var(--gris);
+    max-width: 40ch;
+  }
+  .head-light p {
+    color: #c9d3f5;
+  }
+
+  .works {
+    padding-block: clamp(96px, 12vw, 168px);
+  }
+  .work-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .work-wide {
+    grid-column: span 2;
+  }
+  .work a {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .work img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+  }
+  .work a:hover img {
+    transform: scale(1.03);
+  }
+  /* Placa: un cartel pequeño atornillado sobre la foto. */
+  .plate {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: min(340px, calc(100% - 32px));
+    background: var(--blanco);
+    border: 5px solid var(--galva);
+    border-bottom-color: #8e9499;
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+  }
+  .plate-band {
+    display: block;
+    padding: 10px 14px 8px;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 850;
+    font-size: 1.125rem;
+    line-height: 1.15;
+  }
+  .work a:hover .plate-band {
+    background: var(--azul-hi);
+  }
+  .plate-rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px 14px 10px;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .plate-rows > span {
+    padding-top: 7px;
+  }
+  .plate-rows i {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .plan {
+    background: var(--azul);
+    color: #fff;
+    padding-block: clamp(96px, 12vw, 168px);
+  }
+  .gantt {
+    --col: calc(100% / var(--span));
+    border-top: 2px solid #fff;
+  }
+  .gantt li {
+    display: grid;
+    grid-template-columns: minmax(150px, 3fr) 9fr;
+    gap: 24px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .g-name {
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+  .g-track {
+    position: relative;
+    height: 26px;
+    /* Pauta de semanas: líneas finas, como la cuadrícula de un cronograma impreso. */
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px calc(100% / 15));
+  }
+  .g-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--s) / 15 * 100%);
+    width: calc(var(--l) / 15 * 100%);
+    min-width: 12px;
+    background: var(--amarillo);
+    transform-origin: left;
+  }
+  :global(.js) .gantt:not(.in) .g-bar {
+    transform: scaleX(0);
+  }
+  :global(.js) .gantt .g-bar {
+    transition: transform 900ms var(--ease);
+  }
+  .gantt li:nth-child(2) .g-bar { transition-delay: 120ms; }
+  .gantt li:nth-child(3) .g-bar { transition-delay: 240ms; }
+  .gantt li:nth-child(4) .g-bar { transition-delay: 360ms; }
+  .gantt li:nth-child(5) .g-bar { transition-delay: 480ms; }
+  .plan-notes {
+    margin-top: clamp(56px, 7vw, 88px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .plan-notes h3 {
+    font-size: 1.5rem;
+  }
+  .plan-notes p {
+    margin-top: 10px;
+    color: #dfe6fb;
+    max-width: 40ch;
+  }
+
+  .who {
+    padding-block: clamp(96px, 12vw, 168px);
+  }
+  .who-signs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .mini-sign {
+    background: var(--blanco);
+    border: 7px solid var(--galva);
+    border-top-color: #cdd1d4;
+    border-bottom-color: #8e9499;
+  }
+  .mini-band {
+    padding: 18px 24px 14px;
+    background: var(--azul);
+    color: #fff;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  .mini-sign dl {
+    padding: 8px 24px 20px;
+  }
+  .mini-sign dl > div {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(18, 18, 18, 0.18);
+  }
+  .mini-sign dl > div:last-child {
+    border-bottom: 0;
+  }
+  .mini-sign dt {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+  .mini-sign dd {
+    font-weight: 600;
+  }
+
+  .lead-arch {
+    padding-block: 0 clamp(96px, 12vw, 168px);
+  }
+  .arch-in {
+    border-top: 3px solid var(--negro);
+  }
+  .arch-row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 24px;
+    align-items: baseline;
+    padding-top: 22px;
+  }
+  .arch-label {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .arch-row h2 {
+    font-size: clamp(3rem, 7.6vw, 6rem);
+    letter-spacing: -0.03em;
+  }
+  .arch-body {
+    margin-top: clamp(40px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 24px;
+  }
+  .arch-body figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .arch-body figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--gris);
+  }
+  .arch-text p {
+    max-width: 48ch;
+    font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .arch-text p + p {
+    margin-top: 18px;
+  }
+
+  .close {
+    background: var(--amarillo);
+  }
+  .close-in {
+    padding-block: clamp(96px, 12vw, 160px);
+  }
+  .close h2 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    max-width: 14ch;
+  }
+  .close-in > p {
+    margin-top: 22px;
+    max-width: 46ch;
+    font-size: 1.1875rem;
+    font-weight: 500;
+  }
+  .close .actions {
+    margin-top: 32px;
+  }
+  .close-data {
+    margin-top: clamp(56px, 8vw, 96px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 18px;
+    border-top: 2px solid var(--negro);
+  }
+  .close-data dt {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .close-data dd {
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .close-data a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+
+  .foot {
+    background: var(--azul-lo);
+    color: #dfe6fb;
+    font-size: 0.9375rem;
+  }
+  .foot-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    padding-block: 32px 72px;
+  }
+  :global(.foot-logo) {
+    height: 26px;
+  }
+  .foot a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 899px) {
+    .nav {
+      display: none;
+    }
+    .btn-sm {
+      margin-left: auto;
+    }
+    .site {
+      align-items: flex-start;
+    }
+    .site-in {
+      padding-bottom: 72px;
+    }
+    .fields {
+      grid-template-columns: 1fr;
+    }
+    .post-l {
+      left: 14%;
+    }
+    .post-r {
+      left: auto;
+      right: 14%;
+    }
+    .head {
+      grid-template-columns: 1fr;
+    }
+    .work-list {
+      grid-template-columns: 1fr;
+    }
+    .work-wide {
+      grid-column: auto;
+    }
+    .work img {
+      min-height: 380px;
+    }
+    .gantt li {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .plan-notes,
+    .who-signs {
+      grid-template-columns: 1fr;
+    }
+    .arch-row,
+    .arch-body {
+      grid-template-columns: 1fr;
+    }
+    .arch-body figure {
+      max-width: 380px;
+    }
+    .close-data {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .sign {
+      border-width: 6px;
+    }
+    .sign-band span {
+      display: none;
+    }
+    :global(.sign-logo) {
+      height: 28px;
+    }
+    .fields > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .mini-sign dl > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .close-data {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fields dd.flash {
+      animation: none;
+    }
+    :global(.js) .gantt .g-bar,
+    .work img {
+      transition: none;
+    }
+  }
+</style>
+
+<script define:vars={{ firm, name: site.name }}>
+  // El cartel se reescribe según lo que el visitante elige; el CTA lleva la elección al formulario.
+  const sign = document.querySelector('[data-sign]');
+  if (sign) {
+    const f = (k) => sign.querySelector(`[data-f="${k}"]`);
+    const verb = {
+      'Construir desde cero': 'construcción desde cero',
+      'Construir con planos que ya tengo': 'construcción con planos propios',
+      'Ampliar o remodelar': 'ampliación o remodelación',
+      'Supervisión de obra': 'supervisión de obra',
+      'Solo el proyecto': 'proyecto y expediente',
+    };
+    const rolesFor = (s) => ({
+      proyectista: s === 'Construir con planos que ya tengo' ? 'Tu proyectista (tus planos)' : s === 'Supervisión de obra' ? 'El proyectista de tu obra' : firm,
+      licencia: s === 'Supervisión de obra' ? 'La de tu obra' : s === 'Construir con planos que ya tengo' ? `La tuya, o la tramita ${name}` : `Expediente y trámite: ${name}`,
+      constructor: s === 'Solo el proyecto' ? 'Quien tú elijas' : s === 'Supervisión de obra' ? 'Tu contratista' : firm,
+      supervision: s === 'Solo el proyecto' ? 'A coordinar' : name,
+      presupuesto: s === 'Solo el proyecto' ? 'Del proyecto, por escrito, antes de empezar' : 'Por partidas, por escrito, antes de empezar',
+    });
+    const set = (k, v) => {
+      const el = f(k);
+      if (!el || el.textContent === v) return;
+      el.textContent = v;
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    };
+    const update = () => {
+      const s = sign.querySelector('input[name="servicio"]:checked')?.value;
+      const p = sign.querySelector('input[name="lugar"]:checked')?.value;
+      if (!s || !p) return;
+      set('obra', `${p} – ${verb[s]}`);
+      const roles = rolesFor(s);
+      let ours = 0;
+      const keys = ['proyectista', 'licencia', 'constructor', 'supervision'];
+      for (const k of keys) {
+        set(k, roles[k]);
+        const mine = roles[k].includes(name);
+        f(k).parentElement.classList.toggle('is-ours', mine);
+        if (mine) ours++;
+      }
+      set('presupuesto', roles.presupuesto);
+      sign.querySelector('[data-tally]').textContent = `${ours} de ${keys.length}`;
+      sign.querySelector('[data-cta]').href = `/contacto?servicio=${encodeURIComponent(s)}&lugar=${encodeURIComponent(p)}`;
+    };
+    sign.addEventListener('change', update);
+    update();
+  }
+
+  const gantt = document.querySelector('.gantt');
+  if (gantt) {
+    if (!('IntersectionObserver' in window)) gantt.classList.add('in');
+    else {
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          gantt.classList.add('in');
+          io.disconnect();
+        }
+      }, { threshold: 0.3 });
+      io.observe(gantt);
+    }
+  }
+</script>

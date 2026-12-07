@@ -97,8 +97,8 @@ export const contactPrefs = ['WhatsApp', 'Llamada', 'Correo'] as const;
 /** Tipo de proyecto del CRM (docs/02, enum ProjectType) a partir del lugar elegido. */
 export const projectTypeFor: Record<string, string> = {
   Vivienda: 'Vivienda',
-  'Condominio o edificio': 'Vivienda',
-  Empresa: 'Empresa',
-  'Hospedaje o restaurante': 'Hospedaje',
-  'Espacio público': 'Espacio público',
+  'Condominio o edificio': 'Edificio',
+  Empresa: 'Edificio',
+  'Hospedaje o restaurante': 'Edificio',
+  'Espacio público': 'Edificio',
 };

@@ -1,14 +1,19 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import MediaImg from './MediaImg.astro';
 import BeforeAfter from './BeforeAfter.tsx';
+import { getProjects, type MediaSrc } from '../lib/projects';
 
-const p = (await getCollection('projects')).find((x) => x.data.featured)!;
-const frames = p.data.gallery.slice(0, 6);
+const all = await getProjects();
+const p = all.find((x) => x.featured) ?? all[0]!;
+const frames = p.gallery.slice(0, 6);
 const lifted = 1; // el fotograma «levantado»
 
-const ba = p.data.beforeAfter;
-const toProps = async (src: ImageMetadata) => {
+const ba = p.beforeAfter;
+const toProps = async (src: MediaSrc) => {
+  if (typeof src === 'string') {
+    return { src, srcSet: undefined, width: 1600, height: 1067 };
+  }
   const img = await getImage({ src, widths: [800, 1280, 1920], format: 'avif' });
   return { src: img.src, srcSet: img.srcSet.attribute, width: Number(img.attributes.width ?? src.width), height: Number(img.attributes.height ?? src.height) };
 };
@@ -18,10 +23,12 @@ const baProps = ba && { before: await toProps(ba.before), after: await toProps(b
 <section class="overflow-x-clip bg-surface py-28 md:py-40" aria-labelledby="destacado">
   <div class="wrap grid-12 gap-y-10">
     <div class="col-span-12 flex flex-col md:col-span-3" data-reveal>
-      <h2 id="destacado" class="text-title">{p.data.name}</h2>
+      <h2 id="destacado" class="text-title">{p.name}</h2>
       <a href={`/proyectos/${p.id}`} class="link-u mt-4 self-start">Ver el proyecto</a>
-      <p class="mt-10 max-w-[30ch] md:mt-auto">{p.data.summary}</p>
-      <p class="mt-4 text-note">{p.data.location} · {p.data.year} · {p.data.areaM2} m² · {p.data.scope}</p>
+      <p class="mt-10 max-w-[30ch] md:mt-auto">{p.summary}</p>
+      <p class="mt-4 text-note">
+        {[p.location, p.year, p.areaM2 ? `${p.areaM2.toLocaleString('es-PE')} m²` : null, p.scope].filter(Boolean).join(' · ')}
+      </p>
     </div>
 
     <div class="col-span-12 -mr-[5vw] md:col-span-9" data-frames>
@@ -29,14 +36,14 @@ const baProps = ba && { before: await toProps(ba.before), after: await toProps(b
       <ul
         class="frame-run flex snap-x snap-mandatory items-end gap-[6px] overflow-x-auto pb-2 focus-visible:outline-offset-[-3px]"
         tabindex="0"
-        aria-label={`Fotos de ${p.data.name}`}
+        aria-label={`Fotos de ${p.name}`}
         data-reveal
       >
         {
           frames.map((f, i) => (
             <li class:list={['shrink-0 snap-start', i === lifted ? 'order-first md:order-none' : '']}>
               <div class:list={['media relative', i === lifted ? 'aspect-[3/4] h-[56vw] md:h-[62vh]' : 'aspect-[4/3] h-[34vw] md:h-[28vh]']}>
-                <Image format="avif" src={f.src} alt={f.alt} widths={[480, 900, 1400]} sizes={i === lifted ? '50vw' : '25vw'} class="h-full w-full object-cover" />
+                <MediaImg src={f.src} alt={f.alt} widths={[480, 900, 1400]} sizes={i === lifted ? '50vw' : '25vw'} class="h-full w-full object-cover" />
                 {i === lifted && <span class="dot absolute top-4 left-4" aria-hidden="true" />}
               </div>
             </li>
@@ -51,9 +58,15 @@ const baProps = ba && { before: await toProps(ba.before), after: await toProps(b
 
     {
       baProps && (
-        <div class="col-span-12 mt-16 md:col-span-10 md:col-start-3 md:mt-28" data-reveal>
-          <p class="mb-6 max-w-[40ch] text-statement leading-[1.2]">Arrastra el punto: el mismo patio, antes y después.</p>
-          <BeforeAfter client:visible {...baProps} />
+        <div class="col-span-12 mx-auto mt-16 w-full max-w-[1240px] text-center md:mt-28" data-reveal>
+          <p class="mx-auto max-w-[24ch] text-statement leading-[1.2]">El mismo patio, antes y después.</p>
+          <p class="mx-auto mt-4 max-w-[46ch] text-muted">
+            {p.name}, {p.location.split(',')[0]}. Arrastra el punto para comparar la obra gris con la casa entregada.
+          </p>
+          <div class="mt-8 text-left md:mt-14">
+            <BeforeAfter client:visible {...baProps} />
+          </div>
+          <a href={`/proyectos/${p.id}`} class="link-u mt-5 inline-block text-note">Ver el proyecto</a>
           <noscript>
             <div class="grid grid-cols-2 gap-2">
               <img src={baProps.before.src} alt={`${ba!.alt}: antes`} />

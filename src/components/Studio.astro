@@ -1,59 +1,20 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
-import { stats, site, founder } from "../data/site";
+import { stats, site, founder, places } from "../data/site";
 import team from "../assets/temp/estudio-equipo.avif";
-
-const projects = await getCollection("projects");
-
-// Silueta esquemática de la región Lambayeque (lng, lat) proyectada a un lienzo de 320×360.
-const outline: [number, number][] = [
-  [-80.05, -5.48],
-  [-79.75, -5.55],
-  [-79.45, -5.72],
-  [-79.3, -5.95],
-  [-79.15, -6.1],
-  [-79.2, -6.35],
-  [-79.3, -6.55],
-  [-79.42, -6.7],
-  [-79.45, -6.9],
-  [-79.55, -7.1],
-  [-79.7, -7.17],
-  [-79.9, -6.95],
-  [-79.98, -6.8],
-  [-80.15, -6.6],
-  [-80.45, -6.38],
-  [-80.62, -6.25],
-  [-80.55, -6.05],
-  [-80.35, -5.9],
-  [-80.2, -5.7],
-];
-const k = 200;
-const px = ([lng, lat]: [number, number]) =>
-  [(lng + 80.7) * k, (-5.4 - lat) * k] as const;
-const d =
-  "M" +
-  outline
-    .map((c) =>
-      px(c)
-        .map((n) => n.toFixed(1))
-        .join(" "),
-    )
-    .join(" L") +
-  " Z";
-const [cx, cy] = px([-79.84, -6.77]);
 ---
 
+<!-- Foto a lo ancho como plano general; debajo, la ficha del estudio en dos columnas que terminan juntas. -->
 <section id="estudio" class="wrap pb-32 md:pb-48" aria-labelledby="estudio-t">
-  <div class="grid-12" data-reveal>
+  <div class="grid-12 items-end gap-y-6" data-reveal>
     <h2
       id="estudio-t"
-      class="col-span-12 text-title md:text-[clamp(2.5rem,4vw,3.75rem)]"
+      class="col-span-12 text-title md:text-[clamp(2.5rem,4vw,3.75rem)] lg:col-span-6"
     >
       Nuestro estudio
     </h2>
     <p
-      class="col-span-12 mt-6 max-w-[42ch] text-[clamp(1.125rem,1.5vw,1.375rem)] leading-snug md:col-span-6"
+      class="col-span-12 max-w-[42ch] text-[clamp(1.125rem,1.5vw,1.375rem)] leading-snug lg:col-span-6"
     >
       {site.name} es el equipo que {founder.firstName} formó para hacer el trabajo
       completo: proyectar, construir y acompañar. El mismo equipo de la primera visita
@@ -61,76 +22,64 @@ const [cx, cy] = px([-79.84, -6.77]);
     </p>
   </div>
 
-  <div class="mt-16 grid-12 gap-y-4 md:mt-20">
-    <div class="relative col-span-12 md:col-span-8" data-reveal>
-      <div class="media aspect-[4/3] md:aspect-[16/10]" data-unveil>
-        <Image format="avif"
-          src={team}
-          alt="Arquitecto y maestro de obra revisando un plano en obra"
-          widths={[800, 1280, 1800]}
-          sizes="(min-width: 768px) 64vw, 100vw"
-          class="h-full w-full object-cover"
-        />
-      </div>
-      <p
-        class="mt-5 bg-bg md:absolute md:top-0 md:right-0 md:mt-0 md:w-[320px] md:p-5"
-      >
-        Trabajamos con materiales y sistemas que conocemos de obra, y que se
-        pueden mantener. Preferimos un espacio que funcione diez años a uno que
-        luzca una semana.
+  <div class="mt-10 md:mt-[clamp(40px,5vw,72px)]" data-reveal>
+    <div class="media aspect-[4/3] sm:aspect-[21/9]" data-unveil>
+      <Image
+        format="avif"
+        src={team}
+        alt="Arquitecto y maestro de obra revisando un plano en obra"
+        widths={[800, 1280, 1800]}
+        sizes="90vw"
+        class="h-full w-full object-cover object-[50%_42%]"
+      />
+    </div>
+  </div>
+
+  <div class="mt-10 grid-12 gap-y-14 md:mt-[clamp(40px,5vw,72px)]">
+    <div class="col-span-12 flex flex-col gap-5 lg:col-span-5" data-reveal>
+      <p class="text-statement leading-[1.22]">
+        Trabajamos con materiales y sistemas que conocemos de obra, y que se pueden
+        mantener.
+      </p>
+      <p class="max-w-[36ch] text-muted">
+        Preferimos un espacio que funcione diez años a uno que luzca una semana.
       </p>
     </div>
 
-    <div class="col-span-12 md:col-span-4" data-reveal>
-      <figure
-        class="relative aspect-[3/2] bg-surface md:aspect-auto md:h-[min(60%,420px)]"
-      >
-        <svg
-          viewBox="0 0 340 380"
-          class="absolute inset-0 m-auto h-[88%] w-[88%]"
-          role="img"
-          aria-label={`Mapa de Lambayeque con ${projects.length} obras marcadas`}
-        >
-          <path d={d} fill="#F7F6F3"></path>
-          {
-            projects.map((p) => {
-              const [x, y] = px(p.data.coords);
-              return (
-                <a href={`/proyectos/${p.id}`} aria-label={p.data.name}>
-                  <circle cx={x} cy={y} r="6" fill="#FE0000" class="map-pin" />
-                </a>
-              );
-            })
-          }
-          <text
-            x={cx + 12}
-            y={cy - 14}
-            font-size="14"
-            fill="#0A0A0A"
-            font-family="Newsreader Variable, serif">Chiclayo</text
-          >
-        </svg>
-      </figure>
-      <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
+    <div class="col-span-12 lg:col-span-6 lg:col-start-7" data-reveal>
+      <dl class="grid grid-cols-2 gap-x-[clamp(12px,1.6vw,28px)]">
         {
           stats.map((s) => (
-            <div class="flex flex-col-reverse gap-1">
+            <div class="flex flex-col gap-2 border-t border-ink pt-3.5 pb-7">
               <dt class="text-note text-muted">{s.label}</dt>
-              <dd class="text-title leading-none">{s.value}</dd>
+              <dd class="-order-1 text-[clamp(2.25rem,3.6vw,3.5rem)] leading-none whitespace-nowrap tabular-nums font-display">
+                {s.value}
+              </dd>
             </div>
           ))
         }
       </dl>
+      <div class="grid items-baseline gap-x-[clamp(12px,1.6vw,28px)] gap-y-2.5 border-t border-ink pt-3.5 sm:grid-cols-[auto_minmax(0,1fr)]">
+        <h3 class="font-serif text-note tracking-normal text-muted whitespace-nowrap">
+          Dónde hemos construido
+        </h3>
+        <ul class="flex flex-wrap gap-x-6 gap-y-1.5 text-[clamp(1.125rem,1.5vw,1.375rem)]">
+          {
+            places.map((p, i) => (
+              <li class="flex items-center gap-2.5 whitespace-nowrap">
+                <span
+                  class:list={[
+                    "size-1.5 rounded-full",
+                    i === 0 ? "bg-accent" : "bg-ink",
+                  ]}
+                  aria-hidden="true"
+                />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>
-
-<style>
-  .map-pin {
-    transition: r 200ms;
-  }
-  a:hover .map-pin,
-  a:focus-visible .map-pin {
-    r: 9;
-  }
-</style>

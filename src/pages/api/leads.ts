@@ -24,6 +24,22 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response('Invalid', { status: 422 });
   }
 
+  // Si BACKOFFICE_URL está configurado, reenvía el lead al CRM en back-office.
+  const backofficeUrl = import.meta.env.BACKOFFICE_URL?.trim().replace(/\/+$/, '');
+  if (backofficeUrl) {
+    try {
+      const forward = await fetch(`${backofficeUrl}/api/public/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return new Response(null, { status: forward.ok ? 204 : forward.status });
+    } catch (err) {
+      console.error('[leads] Error reenviando lead al back-office:', err);
+      return new Response(null, { status: 502 });
+    }
+  }
+
   const key = import.meta.env.RESEND_API_KEY;
   const to = import.meta.env.LEADS_NOTIFY_TO;
   if (!key || !to) {

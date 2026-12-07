@@ -1,0 +1,201 @@
+---
+// Google Analytics 4 con Consent Mode v2. Sin PUBLIC_GA_ID no se carga nada.
+// Por defecto todo el almacenamiento está denegado: GA solo pone cookies si la
+// persona acepta en el aviso. Si rechaza, Google recibe pings sin cookies.
+const gaId = import.meta.env.PUBLIC_GA_ID?.trim();
+---
+
+{
+  gaId && (
+    <>
+      <script is:inline define:vars={{ gaId }}>
+        if (!window.__kosamaGa) {
+          window.__kosamaGa = gaId;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          var stored = null;
+          try {
+            stored = localStorage.getItem('kosama-consent');
+          } catch (e) {}
+          gtag('consent', 'default', {
+            analytics_storage: stored === 'granted' ? 'granted' : 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500,
+          });
+          gtag('js', new Date());
+          // Las vistas de página se envían a mano en cada astro:page-load (ClientRouter).
+          gtag('config', gaId, { send_page_view: false });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+          document.head.appendChild(s);
+        }
+      </script>
+
+      <div
+        id="cookie-consent"
+        class="cookie-consent"
+        role="region"
+        aria-label="Aviso de cookies"
+        hidden
+        transition:persist
+      >
+        <p>
+          Usamos cookies de Google Analytics para saber cómo se usa el sitio. Solo las activamos si aceptas.
+          <a href="/politica-de-privacidad#cookies">Más información</a>
+        </p>
+        <div class="cookie-consent__actions">
+          <button type="button" data-consent="denied">Rechazar</button>
+          <button type="button" data-consent="granted" class="is-primary">Aceptar</button>
+        </div>
+      </div>
+    </>
+  )
+}
+
+<script>
+  import { onCLS, onINP, onLCP, type Metric } from 'web-vitals';
+
+  type Gtag = (...args: unknown[]) => void;
+  const KEY = 'kosama-consent';
+  const gtag = (...args: unknown[]) => (window as unknown as { gtag?: Gtag }).gtag?.(...args);
+  const enabled = () => Boolean((window as unknown as { __kosamaGa?: string }).__kosamaGa);
+
+  function readConsent() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function banner() {
+    return document.getElementById('cookie-consent');
+  }
+
+  function setConsent(value: 'granted' | 'denied') {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      /* sin almacenamiento: la elección dura esta visita */
+    }
+    gtag('consent', 'update', { analytics_storage: value });
+    banner()?.setAttribute('hidden', '');
+  }
+
+  // Vistas de página: una por navegación, también con transiciones del ClientRouter.
+  document.addEventListener('astro:page-load', () => {
+    if (!enabled()) return;
+    if (!readConsent()) banner()?.removeAttribute('hidden');
+    gtag('event', 'page_view', {
+      page_location: location.href,
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  });
+
+  document.addEventListener('click', (ev) => {
+    const target = ev.target as Element | null;
+
+    const choice = target?.closest<HTMLElement>('[data-consent]');
+    if (choice) {
+      setConsent(choice.dataset.consent === 'granted' ? 'granted' : 'denied');
+      return;
+    }
+
+    if (target?.closest('[data-cookie-prefs]')) {
+      banner()?.removeAttribute('hidden');
+      banner()?.querySelector('button')?.focus();
+      return;
+    }
+
+    // Contacto directo: WhatsApp, correo y teléfono.
+    const link = target?.closest<HTMLAnchorElement>('a[href]');
+    if (!link || !enabled()) return;
+    const href = link.href;
+    const method = href.startsWith('https://wa.me/') || href.includes('api.whatsapp.com')
+      ? 'whatsapp'
+      : href.startsWith('mailto:')
+        ? 'email'
+        : href.startsWith('tel:')
+          ? 'phone'
+          : null;
+    if (!method) return;
+    const area = link.closest('header, footer, section[id], form');
+    gtag('event', 'contact_click', {
+      method,
+      link_area: area?.id || area?.tagName.toLowerCase() || 'page',
+      page_path: location.pathname,
+    });
+  });
+
+  // Core Web Vitals de visitantes reales.
+  function sendVital({ name, delta, value, id, rating }: Metric) {
+    if (!enabled()) return;
+    gtag('event', name, {
+      value: Math.round(name === 'CLS' ? delta * 1000 : delta),
+      metric_id: id,
+      metric_value: value,
+      metric_delta: delta,
+      metric_rating: rating,
+      non_interaction: true,
+    });
+  }
+  onCLS(sendVital);
+  onINP(sendVital);
+  onLCP(sendVital);
+</script>
+
+<style is:global>
+  .cookie-consent {
+    position: fixed;
+    inset: auto 1rem 1rem auto;
+    z-index: 60;
+    max-width: 26rem;
+    padding: 1rem 1.125rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-surface);
+    box-shadow: 0 10px 30px rgb(10 10 10 / 0.08);
+    font-size: var(--text-note);
+    line-height: 1.45;
+  }
+  .cookie-consent[hidden] {
+    display: none;
+  }
+  .cookie-consent a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cookie-consent__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .cookie-consent button {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .cookie-consent button.is-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .cookie-consent button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .cookie-consent {
+      inset: auto 0.75rem 0.75rem 0.75rem;
+      max-width: none;
+    }
+  }
+</style>

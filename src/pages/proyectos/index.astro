@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import MediaImg from '../../components/MediaImg.astro';
+import { getProjects } from '../../lib/projects';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const types = [...new Set(projects.map((p) => p.data.type))];
+const projects = await getProjects();
+const types = [...new Set(projects.map((p) => p.type))];
 const ratios = ['aspect-[4/5]', 'aspect-[3/2]', 'aspect-square', 'aspect-[3/2]', 'aspect-[4/5]', 'aspect-[16/10]'];
 ---
 
@@ -25,16 +25,16 @@ const ratios = ['aspect-[4/5]', 'aspect-[3/2]', 'aspect-square', 'aspect-[3/2]',
       <ul class="mt-16 columns-1 gap-[clamp(12px,1.6vw,28px)] md:columns-2 lg:columns-3" data-grid>
         {
           projects.map((p, i) => (
-            <li class="mb-14 break-inside-avoid" data-type={p.data.type} data-reveal>
+            <li class="mb-14 break-inside-avoid" data-type={p.type} data-reveal>
               <a href={`/proyectos/${p.id}`} class="group block">
                 <div class:list={['media', ratios[i % ratios.length]]}>
-                  <Image format="avif" src={p.data.cover} alt={p.data.coverAlt} widths={[600, 900, 1300]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 90vw" class="h-full w-full object-cover" transition:name={`cover-${p.id}`} />
+                  <MediaImg src={p.cover} alt={p.coverAlt} widths={[600, 900, 1300]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 90vw" class="h-full w-full object-cover" transitionName={`cover-${p.id}`} />
                 </div>
                 <p class="mt-4 flex items-center gap-2 text-[19px]">
                   <span class="dot scale-50 opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100" aria-hidden="true" />
-                  {p.data.name}
+                  {p.name}
                 </p>
-                <p class="text-note text-muted">{p.data.type} · {p.data.location} · {p.data.year}</p>
+                <p class="text-note text-muted">{[p.type, p.location, p.year].filter(Boolean).join(' · ')}</p>
               </a>
             </li>
           ))

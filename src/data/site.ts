@@ -22,7 +22,7 @@ export const legal = {
   fiscalAddress: null as string | null,
   privacyEmail: site.email,
   retentionMonths: 24,
-  privacyUpdated: '2026-10-16',
+  privacyUpdated: '2026-12-02',
 };
 
 export const whatsappLink = (text = 'Hola Ko-Sama, quiero conversar sobre un proyecto.') =>
@@ -32,8 +32,11 @@ export const stats = [
   { label: 'Años de obra', value: '10+' },
   { label: 'Obras entregadas', value: '120' },
   { label: 'Metros cuadrados construidos', value: '85 000' },
-  { label: 'Provincias de Lambayeque', value: '3' },
+  { label: 'Regiones del norte', value: '4' },
 ];
+
+// ⚠ Ciudades con obra entregada: muestra, confirmar con el cliente.
+export const places = ['Chiclayo', 'Lambayeque', 'Piura', 'Trujillo', 'Cajamarca'];
 
 export const clients = [
   { group: 'Viviendas', names: ['Familia Delgado', 'Familia Urbina', 'Residencial La Pradera', 'Condominio Los Sauces', 'Casa Pimentel Sur'] },

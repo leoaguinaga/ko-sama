@@ -162,6 +162,10 @@ export default function ContactForm({ endpoint, whatsappHref }: Props) {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('ok');
+      // Conversión en Google Analytics (sin datos personales).
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'generate_lead', {
+        form: 'contacto',
+      });
       try {
         sessionStorage.removeItem(DRAFT);
       } catch {

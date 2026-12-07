@@ -38,7 +38,7 @@ export default function BeforeAfter({ before, after, alt, demo }: Props) {
   return (
     <div
       ref={box}
-      className="relative aspect-[16/9] w-full touch-pan-y select-none overflow-hidden bg-surface"
+      className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-surface sm:aspect-[2/1]"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -47,31 +47,31 @@ export default function BeforeAfter({ before, after, alt, demo }: Props) {
       <img
         src={after.src}
         srcSet={after.srcSet}
-        sizes="(min-width: 768px) 80vw, 100vw"
+        sizes="(min-width: 1400px) 1240px, 90vw"
         width={after.width}
         height={after.height}
         alt={`${alt}: después`}
         loading="lazy"
         draggable={false}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[62%_50%] sm:object-center"
       />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <img
           src={before.src}
           srcSet={before.srcSet}
-          sizes="(min-width: 768px) 80vw, 100vw"
+          sizes="(min-width: 1400px) 1240px, 90vw"
           width={before.width}
           height={before.height}
           alt={`${alt}: antes`}
           loading="lazy"
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[62%_50%] sm:object-center"
           style={demo ? { filter: 'grayscale(1) sepia(0.35) brightness(0.92) contrast(0.9)' } : undefined}
         />
       </div>
 
-      <span className="pointer-events-none absolute bottom-4 left-4 bg-paper px-3 py-1 text-note text-ink">Antes</span>
-      <span className="pointer-events-none absolute right-4 bottom-4 bg-paper px-3 py-1 text-note text-ink">Después</span>
+      <span className="pointer-events-none absolute top-4 left-4 bg-paper px-3 py-1 text-note text-ink">Antes</span>
+      <span className="pointer-events-none absolute top-4 right-4 bg-paper px-3 py-1 text-note text-ink">Después</span>
 
       <div className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-paper" style={{ left: `${pos}%` }} />
       <button
@@ -82,9 +82,13 @@ export default function BeforeAfter({ before, after, alt, demo }: Props) {
         aria-valuemax={100}
         aria-valuenow={Math.round(pos)}
         onKeyDown={onKey}
-        className="absolute top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full bg-accent transition-transform duration-150 active:scale-95"
+        className="absolute top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-accent text-paper shadow-[0_4px_14px_rgba(0,0,0,0.18)] transition-transform duration-150 active:scale-95"
         style={{ left: `${pos}%` }}
-      />
+      >
+        <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
+        </svg>
+      </button>
     </div>
   );
 }

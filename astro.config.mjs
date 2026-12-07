@@ -12,7 +12,7 @@ export default defineConfig({
   // generarlas en cada build. Regenerar con `pnpm build` al cambiar imágenes.
   cacheDir: './.astro-cache',
   adapter: vercel(),
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/propuesta-') })],
   image: {
     layout: 'constrained',
   },

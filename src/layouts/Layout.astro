@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { founder, site } from '../data/site';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -56,6 +57,7 @@ const jsonLd = {
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2">Saltar al contenido</a>
     <slot />
+    <Analytics />
     <script>
       function setupReveal() {
         const els = document.querySelectorAll('[data-reveal]:not(.in)');

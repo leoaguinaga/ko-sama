@@ -1,0 +1,1107 @@
+---
+// Propuesta A · Encofrado. La página es un muro vaciado: se retira el encofrado y aparece la obra.
+// ⚠ Fotos generadas con IA y obras de muestra (src/content/projects): reemplazar por material real.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Propuesta from '../layouts/Propuesta.astro';
+import Logo from '../components/propuestas/Logo.astro';
+import { founder, process, site, whatsappLink } from '../data/site';
+import casa from '../assets/temp/hero-casa.avif';
+import terreno from '../assets/temp/proceso-terreno.avif';
+import planos from '../assets/temp/proceso-planos.avif';
+import obra from '../assets/temp/proceso-obra.avif';
+import detalle from '../assets/temp/intro-detalle.avif';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const years = new Date().getFullYear() - site.founded;
+
+const panels = Array.from({ length: 12 }, (_, i) => ({
+  i,
+  mark: { 1: 'V-01', 6: 'N +2.80', 8: 'OK · JG', 11: 'V-12' }[i] as string | undefined,
+}));
+
+const steps = process.map((p, i) => ({
+  ...p,
+  level: ['N ±0.00', 'N +2.80', 'N +5.60'][i],
+  img: [terreno, planos, obra][i],
+  alt: [
+    'Arquitecto marcando el terreno con estacas antes de proyectar',
+    'Planos de arquitectura y maqueta de estudio sobre la mesa de trabajo',
+    'Equipo vaciando la losa de concreto de una obra',
+  ][i],
+}));
+
+const roles = [
+  { stage: 'Proyecto', usual: 'Un arquitecto', hatch: 'concreto' },
+  { stage: 'Licencia', usual: 'Un tramitador', hatch: 'ladrillo' },
+  { stage: 'Obra', usual: 'Un contratista', hatch: 'concreto' },
+  { stage: 'Supervisión', usual: 'Un supervisor', hatch: 'terreno' },
+];
+
+const audiences = [
+  {
+    title: 'Para tu casa',
+    items: [
+      ['Construir desde cero', 'Proyecto, licencia y obra hasta la entrega de llaves.'],
+      ['Construir con tus planos', 'Ejecutamos tu proyecto con presupuesto por partidas.'],
+      ['Ampliar o remodelar', 'Segundo piso, nueva distribución o renovación completa.'],
+    ],
+  },
+  {
+    title: 'Para tu empresa o institución',
+    items: [
+      ['Sedes y edificios', 'Oficinas, plantas, clínicas, colegios, hospedajes y espacios públicos.'],
+      ['Supervisión de obra', 'Controlamos calidad, plazos y avance de una obra en curso.'],
+      ['Solo el proyecto', 'Arquitectura, especialidades y expediente para licencia.'],
+    ],
+  },
+];
+---
+
+<Propuesta title="Ko-Sama · Propuesta A · Encofrado" current="a" themeColor="#bdbab2">
+  <div class="a">
+    <div class="ejes" aria-hidden="true">
+      {['A', 'B', 'C', 'D', 'E'].map((e) => <span><b>{e}</b></span>)}
+    </div>
+
+    <header class="top wrap">
+      <a href="/propuesta-a" class="brand"><Logo tone="negro" class="brand-logo" /></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#obras">Obras</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#estudio">Estudio</a>
+        <a href="/contacto">Contacto</a>
+      </nav>
+      <a href="/contacto" class="btn btn-sm">Agenda una visita</a>
+    </header>
+
+    <main id="contenido">
+      <section class="hero wrap" aria-labelledby="h-hero">
+        <div class="hero-copy">
+          <h1 id="h-hero" class="cast">Lo diseñamos.<br />Lo construimos.</h1>
+          <p class="lead">
+            El estudio de arquitectura de {founder.name}. Proyecto, licencia y obra con un solo equipo, en {site.city} desde {site.founded}.
+          </p>
+          <div class="actions">
+            <a href="/contacto" class="btn">Agenda una visita al terreno</a>
+            <a href="#obras" class="link">Ver obras</a>
+          </div>
+        </div>
+
+        <figure class="pour" data-pour>
+          <Image src={casa} alt="Casa de dos pisos de concreto y celosías de madera" widths={[640, 960, 1400]} sizes="(min-width: 1024px) 58vw, 100vw" format="avif" quality={78} loading="eager" fetchpriority="high" class="pour-img" />
+          <div class="forms" aria-hidden="true">
+            {
+              panels.map((p) => (
+                <span class="panel" style={`--i:${p.i}`}>
+                  {p.mark && <em>{p.mark}</em>}
+                </span>
+              ))
+            }
+          </div>
+          <figcaption class="tag">
+            <span>Casa Los Algarrobos · Pimentel</span>
+            <button type="button" class="replay" data-replay>Volver a encofrar</button>
+          </figcaption>
+        </figure>
+
+        <p class="level level-hero" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M1 1h18L10 11z" /></svg> NPT ±0.00</p>
+      </section>
+
+      <section class="team wrap" aria-labelledby="h-team">
+        <div class="sec-head">
+          <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> N +1.40</p>
+          <h2 id="h-team" class="cast">Cuatro contratos, o uno.</h2>
+          <p class="sec-note">Lo habitual es repartir la obra entre varias personas que no se conocen. Con nosotros, el criterio de la primera visita llega hasta el último detalle.</p>
+        </div>
+        <table class="section-cut">
+          <caption class="sr-only">Quién se encarga de cada etapa</caption>
+          <thead>
+            <tr><th scope="col">Etapa</th><th scope="col">Lo habitual</th><th scope="col">Con Ko-Sama</th></tr>
+          </thead>
+          <tbody>
+            {
+              roles.map((r) => (
+                <tr>
+                  <th scope="row"><span class={`hatch hatch-${r.hatch}`} aria-hidden="true" />{r.stage}</th>
+                  <td class="usual">{r.usual}</td>
+                  <td class="ours">El mismo equipo</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section id="obras" class="works wrap" aria-labelledby="h-works">
+        <div class="sec-head">
+          <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> N +2.80</p>
+          <h2 id="h-works" class="cast">Obras entregadas</h2>
+          <p class="sec-note">Casas, sedes y espacios públicos en el norte del Perú. <span class="sample">Obras y fotos de muestra.</span></p>
+        </div>
+        <ul class="work-grid">
+          {
+            projects.map((p, i) => (
+              <li class={`work w${i}`}>
+                <a href={`/proyectos/${p.id}`}>
+                  <span class="cast-frame">
+                    <Image src={p.data.cover} alt={p.data.coverAlt} widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 30vw, 100vw'} format="avif" quality={72} />
+                  </span>
+                  <span class="work-name">{p.data.name}</span>
+                  <span class="work-meta">
+                    {p.data.location} · {p.data.areaM2.toLocaleString('es-PE')} m² · {p.data.year} · {p.data.scope}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="proceso" class="steps wrap" aria-labelledby="h-steps">
+        <div class="sec-head">
+          <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> N +5.60</p>
+          <h2 id="h-steps" class="cast">La obra sube por niveles</h2>
+        </div>
+        <ol class="stair">
+          {
+            steps.map((s, i) => (
+              <li class={`step s${i}`}>
+                <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> {s.level}</p>
+                <Image src={s.img} alt={s.alt} widths={[480, 800]} sizes="(min-width: 1024px) 28vw, 100vw" format="avif" quality={70} />
+                <h3>{s.lead}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="who wrap" aria-labelledby="h-who">
+        <div class="sec-head">
+          <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> N +8.40</p>
+          <h2 id="h-who" class="cast">Una casa o una sede</h2>
+        </div>
+        <div class="who-cols">
+          {
+            audiences.map((a) => (
+              <div class="who-col">
+                <h3>{a.title}</h3>
+                <dl>
+                  {a.items.map(([t, d]) => (
+                    <div>
+                      <dt>{t}</dt>
+                      <dd>{d}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="estudio" class="founder wrap" aria-labelledby="h-founder">
+        <figure class="founder-img">
+          <span class="cast-frame">
+            <Image src={detalle} alt="Detalle de muro de concreto y celosía de madera en una obra del estudio" widths={[480, 800]} sizes="(min-width: 1024px) 34vw, 100vw" format="avif" quality={72} />
+          </span>
+          <figcaption>Retrato del arquitecto pendiente</figcaption>
+        </figure>
+        <div class="founder-copy">
+          <p class="level"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1h18L10 11z" /></svg> N +11.20</p>
+          <h2 id="h-founder" class="cast founder-name">{founder.name}</h2>
+          {founder.bio.map((b) => <p>{b}</p>)}
+          <p class="founder-years">{years} años proyectando y construyendo en {site.city}.</p>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="h-close">
+        <div class="wrap close-in">
+          <h2 id="h-close" class="close-title">Empecemos por el terreno.</h2>
+          <p class="close-lead">Visitamos el lugar, medimos y leemos lo que ya existe. Después hablamos de proyecto, plazos y presupuesto.</p>
+          <div class="actions">
+            <a href="/contacto" class="btn">Agenda una visita</a>
+            <a href={whatsappLink()} class="link link-light">Escríbenos por WhatsApp</a>
+          </div>
+          <dl class="close-data">
+            <div><dt>Teléfono</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
+            <div><dt>Correo</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt>Horario</dt><dd>{site.hours}</dd></div>
+            <div><dt>Estudio</dt><dd>{site.address}</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <Logo tone="negro" class="foot-logo" />
+      <p>© {new Date().getFullYear()} Ko-Sama · <a href="/politica-de-privacidad">Política de privacidad</a></p>
+      <p class="sample">Fotos generadas como muestra.</p>
+    </footer>
+
+    <div class="rail" aria-hidden="true">
+      <span class="rail-mark" data-rail><svg viewBox="0 0 20 12"><path d="M1 1h18L10 11z" /></svg><b data-rail-val>±0.00</b></span>
+    </div>
+  </div>
+</Propuesta>
+
+<style>
+  .a {
+    --concreto: #bdbab2;
+    --concreto-hi: #cfccc5;
+    --concreto-lo: #a9a69e;
+    --fenolico: #3e2419;
+    --fenolico-hi: #5a3526;
+    --traza: #ff5a14;
+    --tinta: #1e1d1a;
+    --tinta-2: #3d3b36;
+    --leche: #f1ebe4;
+    --display: 'Archivo Variable', 'Archivo', sans-serif;
+    --cota: 'Barlow Condensed', 'Archivo Variable', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    position: relative;
+    min-height: 100vh;
+    color: var(--tinta);
+    font-family: var(--display);
+    font-variation-settings: 'wdth' 100;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    background-color: var(--concreto);
+    /* Grano de concreto y marcas de tablero cada 120 px: textura dibujada, no un degradado. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='360' height='240' filter='url(%23n)'/%3E%3Cpath d='M0 .5h360M0 120.5h360' stroke='%23000' stroke-opacity='.07'/%3E%3C/svg%3E");
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .a ::selection {
+    background: var(--traza);
+    color: var(--tinta);
+  }
+  .a :focus-visible {
+    outline: 2px solid var(--traza);
+    outline-offset: 3px;
+  }
+  .wrap {
+    width: min(100% - 2 * var(--g), 1360px);
+    margin-inline: auto;
+    --g: clamp(16px, 4vw, 56px);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Ejes del plano: la retícula de 12 columnas, marcada como en una planta. */
+  .ejes {
+    position: absolute;
+    inset: 0;
+    width: min(100% - 2 * clamp(16px, 4vw, 56px), 1360px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 0;
+    pointer-events: none;
+  }
+  .ejes span {
+    border-left: 1px dashed rgba(30, 29, 26, 0.16);
+    position: relative;
+  }
+  .ejes b {
+    position: absolute;
+    top: 86px;
+    left: -13px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--traza);
+    border-radius: 50%;
+    background: var(--concreto);
+    font: 600 13px/1 var(--cota);
+    color: var(--tinta);
+  }
+
+  .cast {
+    font-family: var(--display);
+    font-variation-settings: 'wdth' 118;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    color: #23221e;
+    /* Letra vaciada: luz arriba, sombra abajo, como un bajorrelieve en el muro. */
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42), 0 -1px 0 rgba(0, 0, 0, 0.28);
+    text-wrap: balance;
+  }
+
+  .top {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 76px;
+  }
+  :global(.brand-logo) {
+    height: 40px;
+  }
+  .nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+    font: 600 15px/1 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav a,
+  .link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-color 200ms;
+  }
+  .nav a:hover,
+  .link:hover {
+    text-decoration-color: var(--traza);
+  }
+  .link {
+    font: 600 16px/1 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration-color: rgba(30, 29, 26, 0.35);
+  }
+  .link-light {
+    color: var(--leche);
+    text-decoration-color: rgba(241, 235, 228, 0.4);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 22px;
+    background: var(--traza);
+    color: var(--tinta);
+    font: 600 17px/1 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 8px 18px -8px rgba(120, 40, 0, 0.55);
+    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms;
+  }
+  .btn:hover {
+    background: #ff6d2e;
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  /* Hero: 5 + 7 columnas. El encofrado cubre la obra y se retira. */
+  .hero {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    align-items: end;
+    padding-top: clamp(64px, 10vh, 120px);
+    min-height: calc(100svh - 76px);
+    padding-bottom: 56px;
+  }
+  .hero-copy {
+    grid-column: 1 / 7;
+    padding-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 5.4vw, 5.25rem);
+  }
+  .lead {
+    margin-top: 28px;
+    max-width: 34ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .pour {
+    grid-column: 7 / 13;
+    position: relative;
+    aspect-ratio: 7 / 5.4;
+    background: var(--fenolico);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 30px 60px -30px rgba(30, 20, 10, 0.55);
+  }
+  .pour-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .forms {
+    display: none;
+  }
+  :global(.js) .forms {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(4, 1fr);
+    gap: 3px;
+    perspective: 1400px;
+  }
+  .panel {
+    position: relative;
+    background-color: var(--fenolico);
+    /* Tablero fenólico: veta del triplay y cuatro pasantes de amarre. */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'%3E%3Cg fill='%231a0f0a'%3E%3Ccircle cx='18' cy='20' r='2.2'/%3E%3Ccircle cx='82' cy='20' r='2.2'/%3E%3Ccircle cx='18' cy='80' r='2.2'/%3E%3Ccircle cx='82' cy='80' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 300px 200px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+    transform-origin: 50% 0;
+    transition:
+      transform 900ms var(--ease),
+      opacity 700ms var(--ease);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+  .panel em {
+    position: absolute;
+    left: 26%;
+    top: 38%;
+    font: 600 clamp(14px, 1.6vw, 22px)/1 var(--cota);
+    font-style: normal;
+    letter-spacing: 0.04em;
+    color: var(--traza);
+    transform: rotate(-4deg);
+    opacity: 0.92;
+  }
+  .pour.is-open .panel {
+    transform: translateY(26px) rotateX(-70deg);
+    opacity: 0;
+  }
+  .tag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 10px;
+    font: 500 14px/1.2 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+  }
+  .replay {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--tinta);
+    text-decoration: underline 2px var(--traza);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  :global(.js) .replay {
+    display: inline;
+  }
+
+  .level {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 15px/1 var(--cota);
+    letter-spacing: 0.08em;
+    color: var(--tinta);
+    white-space: nowrap;
+  }
+  .level svg {
+    width: 16px;
+    height: 10px;
+    fill: none;
+    stroke: var(--traza);
+    stroke-width: 2;
+  }
+  .level-hero {
+    position: absolute;
+    left: 0;
+    bottom: 14px;
+  }
+  .level-hero::after {
+    content: '';
+    width: 100vw;
+    height: 0;
+    border-top: 1.5px solid var(--traza);
+    margin-left: 8px;
+  }
+
+  /* Cabecera de sección: cota, título vaciado, nota. */
+  section:not(.hero) {
+    position: relative;
+    z-index: 2;
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    row-gap: 18px;
+    align-items: end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .sec-head .level {
+    grid-column: 1 / -1;
+  }
+  .sec-head h2 {
+    grid-column: 1 / 8;
+    font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+  }
+  .sec-note {
+    grid-column: 9 / 13;
+    max-width: 38ch;
+    color: var(--tinta-2);
+  }
+  .sample {
+    font-style: italic;
+  }
+
+  .team {
+    padding-top: clamp(112px, 14vw, 180px);
+  }
+  .section-cut {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+    font-variation-settings: 'wdth' 110;
+  }
+  .section-cut thead th {
+    padding: 0 0 14px;
+    text-align: left;
+    font: 600 14px/1 var(--cota);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .section-cut tbody th,
+  .section-cut td {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(30, 29, 26, 0.25);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .section-cut tbody th {
+    width: 32%;
+    font-weight: 700;
+  }
+  .hatch {
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+    margin-right: 18px;
+    vertical-align: -3px;
+    border: 1.5px solid var(--tinta);
+  }
+  /* Achurados de plano: concreto (puntos y piedras), ladrillo (diagonal), terreno. */
+  .hatch-concreto {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='%231e1d1a'%3E%3Ccircle cx='4' cy='5' r='1'/%3E%3Ccircle cx='15' cy='14' r='1'/%3E%3Ccircle cx='9' cy='18' r='.8'/%3E%3Cpath d='M12 3l3 4h-5z' fill='none' stroke='%231e1d1a' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hatch-ladrillo {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-1 9L9-1' stroke='%231e1d1a' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .hatch-terreno {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 9h16M3 9l4-5M9 9l4-5' stroke='%231e1d1a' stroke-width='.9' fill='none'/%3E%3C/svg%3E");
+  }
+  .usual {
+    color: rgba(30, 29, 26, 0.55);
+    text-decoration: line-through 2px rgba(30, 29, 26, 0.45);
+  }
+  .ours {
+    font-weight: 800;
+  }
+  .ours::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 12px;
+    background: var(--traza);
+    vertical-align: 2px;
+  }
+
+  .works {
+    padding-top: clamp(120px, 15vw, 200px);
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 64px 24px;
+  }
+  .work a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .w0 { grid-column: 1 / 8; grid-row: span 2; }
+  .w1 { grid-column: 9 / 13; }
+  .w2 { grid-column: 9 / 13; }
+  .w3 { grid-column: 1 / 5; }
+  .w4 { grid-column: 5 / 9; margin-top: 96px; }
+  .w5 { grid-column: 9 / 13; margin-top: 192px; }
+  .cast-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--concreto-lo);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  .cast-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+  }
+  .w0 .cast-frame img {
+    aspect-ratio: 4 / 3.3;
+  }
+  /* Pasantes de amarre en las esquinas, como en el muro desencofrado. */
+  .cast-frame::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='3.2' fill='%23bdbab2' stroke='%231e1d1a' stroke-opacity='.4'/%3E%3C/svg%3E") top left / 8px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='3.2' fill='%23bdbab2' stroke='%231e1d1a' stroke-opacity='.4'/%3E%3C/svg%3E") top right / 8px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='3.2' fill='%23bdbab2' stroke='%231e1d1a' stroke-opacity='.4'/%3E%3C/svg%3E") bottom left / 8px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='3.2' fill='%23bdbab2' stroke='%231e1d1a' stroke-opacity='.4'/%3E%3C/svg%3E") bottom right / 8px no-repeat;
+    pointer-events: none;
+  }
+  .work a:hover img {
+    transform: scale(1.03);
+  }
+  .work-name {
+    display: block;
+    margin-top: 16px;
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 112;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .work a:hover .work-name {
+    text-decoration: underline 2px var(--traza);
+    text-underline-offset: 5px;
+  }
+  .work-meta {
+    display: block;
+    margin-top: 6px;
+    font: 500 15px/1.35 var(--cota);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .steps {
+    padding-top: clamp(140px, 16vw, 220px);
+  }
+  .stair {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  /* Cada etapa un nivel más arriba: la escalera se lee de izquierda a derecha subiendo. */
+  .s0 { margin-top: 240px; }
+  .s1 { margin-top: 120px; }
+  .step {
+    border-top: 2px solid var(--tinta);
+    padding-top: 14px;
+  }
+  .step img {
+    margin-top: 16px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .step h3 {
+    margin-top: 20px;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 112;
+    line-height: 1.1;
+  }
+  .step p:last-child {
+    margin-top: 10px;
+    max-width: 42ch;
+    color: var(--tinta-2);
+  }
+
+  .who {
+    padding-top: clamp(140px, 16vw, 220px);
+  }
+  .who-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .who-col {
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--concreto-hi);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  .who-col h3 {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 116;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .who-col dl {
+    margin-top: 28px;
+  }
+  .who-col dl > div {
+    padding: 16px 0;
+    border-top: 1px solid rgba(30, 29, 26, 0.22);
+  }
+  .who-col dt {
+    font-weight: 700;
+  }
+  .who-col dd {
+    color: var(--tinta-2);
+  }
+
+  .founder {
+    padding-top: clamp(140px, 16vw, 220px);
+    padding-bottom: clamp(120px, 14vw, 200px);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 24px;
+    align-items: end;
+  }
+  .founder-img {
+    grid-column: 1 / 5;
+  }
+  .founder-img img {
+    aspect-ratio: 4 / 5;
+  }
+  .founder-img figcaption {
+    margin-top: 10px;
+    font: 500 14px/1.2 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+  }
+  .founder-copy {
+    grid-column: 6 / 13;
+  }
+  .founder-name {
+    margin-top: 18px;
+    margin-bottom: 28px;
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+  .founder-copy p:not(.level) {
+    max-width: 52ch;
+    margin-top: 14px;
+    font-size: 1.125rem;
+  }
+  .founder-copy .founder-years {
+    font: 600 18px/1.3 var(--cota);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 28px;
+  }
+
+  .close {
+    background-color: var(--fenolico);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='300' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+    color: var(--leche);
+  }
+  .close-in {
+    padding-block: clamp(96px, 12vw, 168px);
+  }
+  .close-title {
+    font-size: clamp(2.75rem, 6.4vw, 6rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 118;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+  .close-lead {
+    margin-top: 24px;
+    max-width: 46ch;
+    font-size: 1.1875rem;
+    color: #d9cfc6;
+  }
+  .close-data {
+    margin-top: clamp(56px, 8vw, 96px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(241, 235, 228, 0.25);
+  }
+  .close-data dt {
+    font: 600 14px/1 var(--cota);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--traza);
+  }
+  .close-data dd {
+    margin-top: 8px;
+  }
+  .close-data a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+
+  .foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    padding-block: 32px 72px;
+    font-size: 0.9375rem;
+    color: var(--tinta-2);
+  }
+  :global(.foot-logo) {
+    height: 28px;
+  }
+  .foot a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  /* Riel de nivel: la cota sube mientras bajas por la página. */
+  .rail {
+    position: fixed;
+    right: 18px;
+    top: 22vh;
+    bottom: 22vh;
+    z-index: 20;
+    width: 2px;
+    background: rgba(30, 29, 26, 0.18);
+  }
+  .rail-mark {
+    position: absolute;
+    right: -6px;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: translateY(calc(var(--p, 0) * (56vh - 14px)));
+    flex-direction: row-reverse;
+    font: 600 13px/1 var(--cota);
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rail-mark svg {
+    width: 14px;
+    height: 9px;
+    fill: var(--traza);
+    transform: rotate(90deg);
+  }
+  .rail-mark b {
+    padding: 3px 5px;
+    background: var(--tinta);
+    color: var(--concreto-hi);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1023px) {
+    .nav {
+      display: none;
+    }
+    .btn-sm {
+      margin-left: auto;
+    }
+    .ejes {
+      grid-template-columns: repeat(2, 1fr) 0;
+    }
+    .ejes span:nth-child(n + 4) {
+      display: none;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+      min-height: 0;
+      padding-top: 120px;
+      padding-bottom: 132px;
+    }
+    .hero-copy,
+    .pour {
+      grid-column: 1;
+    }
+    .pour {
+      aspect-ratio: 4 / 3.6;
+    }
+    .level-hero {
+      bottom: 18px;
+    }
+    .sec-head {
+      grid-template-columns: 1fr;
+    }
+    .sec-head h2,
+    .sec-note {
+      grid-column: 1;
+    }
+    .section-cut thead {
+      display: none;
+    }
+    .section-cut tr {
+      display: grid;
+      grid-template-columns: 1fr;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(30, 29, 26, 0.25);
+    }
+    .section-cut tbody th,
+    .section-cut td {
+      padding: 4px 0;
+      border: 0;
+      width: auto;
+    }
+    .section-cut .usual {
+      font-size: 0.8em;
+    }
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 16px;
+    }
+    .work-grid > li {
+      grid-column: span 1;
+      grid-row: auto;
+      margin-top: 0;
+    }
+    .w0 {
+      grid-column: 1 / -1;
+    }
+    .stair {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+    .s0,
+    .s1 {
+      margin-top: 0;
+    }
+    .stair {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .who-cols {
+      grid-template-columns: 1fr;
+    }
+    .founder {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .founder-img,
+    .founder-copy {
+      grid-column: 1;
+    }
+    .founder-img {
+      max-width: 420px;
+    }
+    .close-data {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rail {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    :global(.brand-logo) {
+      height: 28px;
+    }
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+    .close-data {
+      grid-template-columns: 1fr;
+    }
+    .tag {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      transition: none;
+    }
+    .cast-frame img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Desencofrado: los tableros se retiran en diagonal, de arriba-izquierda a abajo-derecha.
+  const pour = document.querySelector<HTMLElement>('[data-pour]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (pour) {
+    pour.querySelectorAll<HTMLElement>('.panel').forEach((p, i) => {
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      p.style.setProperty('--d', String((col + row) * 110));
+    });
+    const open = () => pour.classList.add('is-open');
+    if (reduce) open();
+    else setTimeout(open, 650);
+    pour.querySelector('[data-replay]')?.addEventListener('click', () => {
+      pour.classList.remove('is-open');
+      setTimeout(open, reduce ? 0 : 1500);
+    });
+  }
+
+  // Riel de nivel: 0 a 12.60 m (cuatro pisos y medio) a lo largo del scroll.
+  const mark = document.querySelector<HTMLElement>('[data-rail]');
+  const val = document.querySelector<HTMLElement>('[data-rail-val]');
+  if (mark && val) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+      mark.style.setProperty('--p', p.toFixed(4));
+      const m = p * 12.6;
+      val.textContent = m < 0.005 ? '±0.00' : `+${m.toFixed(2)}`;
+      ticking = false;
+    };
+    addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+</script>

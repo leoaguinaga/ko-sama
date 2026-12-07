@@ -8,7 +8,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      type: z.enum(['Residencial', 'Empresa', 'Espacio público', 'Hospedaje']),
+      type: z.enum(['Vivienda', 'Casa de campo y playa', 'Edificio', 'Interiores', 'Otro']),
       location: z.string(),
       year: z.number(),
       areaM2: z.number(),
