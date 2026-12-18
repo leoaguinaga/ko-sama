@@ -11,7 +11,11 @@ export default defineConfig({
   // Versionado: Vercel reutiliza las variantes ya codificadas en vez de
   // generarlas en cada build. Regenerar con `pnpm build` al cambiar imágenes.
   cacheDir: './.astro-cache',
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
   integrations: [react(), sitemap({ filter: (page) => !page.includes('/propuesta-') })],
   image: {
     layout: 'constrained',

@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { founder, site } from '../data/site';
 import Analytics from '../components/Analytics.astro';
+import VercelAnalytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -52,6 +53,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <VercelAnalytics />
     <ClientRouter />
   </head>
   <body>
